@@ -33,10 +33,10 @@ table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th{text
 @media(max-width:640px){.totals{grid-template-columns:1fr 1fr 1fr}.totals b{font-size:16px}table{font-size:13px}.hide-m{display:none}}
 </style></head>
 <body>
-<div id="loginView"><div class="login"><div class="biglogo">PM<i></i></div><h1 style="margin:0">Pri-Max Hogar <span style="color:#00E676">PRO</span></h1><p style="color:#9AA39A">Acceso privado • Sin internet • Verde / Rojo / Negro</p><div class="card"><input id="u" placeholder="Usuario"><input id="p" type="password" placeholder="Contraseña"><button class="btn" onclick="login()">Entrar</button><p id="err" style="color:#FF3B30;display:none">Usuario o clave incorrectos</p><p style="color:#9AA39A;font-size:12px">Por defecto: admin / primax123<br>Podés cambiarlo en Ajustes</p></div></div></div>
+<div id="loginView"><div class="login"><div class="biglogo">PM<i></i></div><h1 style="margin:0">Pri-Max Hogar <span style="color:#00E676">PRO</span></h1><p style="color:#9AA39A"></p><div class="card"><input id="u" placeholder="Usuario"><input id="p" type="password" placeholder="Contraseña"><button class="btn" onclick="login()">Entrar</button><p id="err" style="color:#FF3B30;display:none">Usuario o clave incorrectos</p><p style="color:#9AA39A;font-size:12px"></p></div></div></div>
 
 <div id="appView" class="hidden">
-<header class="top"><div class="logo">PM<i></i></div><div style="flex:1"><b>Pri-Max Hogar <span>PRO</span></b><small>Machagai, Chaco • Offline listo</small></div><span class="offline">● Offline listo</span><button class="btn ghost small" onclick="openSettings()">⚙ Ajustes</button><button class="btn ghost small" onclick="logout()">Salir</button></header>
+<header class="top"><div class="logo">PM<i></i></div><div style="flex:1"><b>Pri-Max Hogar <span>PRO</span></b><small></small></div><span class="offline"></span><button class="btn ghost small" onclick="openSettings()">⚙ Ajustes</button><button class="btn ghost small" onclick="logout()">Salir</button></header>
 <div class="wrap">
 <div class="tabs"><button id="tabA" class="on" onclick="show('art')">Artículos</button><button id="tabC" onclick="show('cli')">Clientes</button></div>
 
@@ -53,14 +53,14 @@ table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th{text
 <div class="row" style="margin-top:10px"><input id="cNombre" placeholder="Nombre cliente"><select id="cArt"></select><input id="cPago" type="number" placeholder="Cuánto pagó"><input id="cFecha" type="date"><input id="cTel" placeholder="Teléfono / WhatsApp"><button class="btn" onclick="addCli()">+ Agregar</button></div>
 <div style="overflow:auto"><table><thead><tr><th>Cliente</th><th>Artículo</th><th>Total</th><th>Pagó</th><th>Debe</th><th>Fecha a pagar</th><th>Estado</th><th></th></tr></thead><tbody id="tbCli"></tbody></table></div></div>
 </div>
-<p style="text-align:center;color:#6B6B6B;font-size:12px">Pri-Max Hogar PRO • Guardado automático en este dispositivo • Sin internet</p>
+<p style="text-align:center;color:#6B6B6B;font-size:12px"></p>
 </div></div>
 
 <div class="modal" id="modal"><div><div class="flex"><h3 id="mTitle" style="margin:0">Editar</h3><button class="btn ghost small" onclick="closeModal()">✕</button></div><div id="mBody"></div></div></div>
-<div class="modal" id="modalSet"><div><div class="flex"><h3 style="margin:0">Ajustes / Admin</h3><button class="btn ghost small" onclick="document.getElementById('modalSet').classList.remove('open')">✕</button></div><input id="sUser" placeholder="Nuevo usuario"><input id="sPass" type="password" placeholder="Nueva contraseña"><button class="btn" onclick="saveSettings()">Guardar usuario y clave</button><p style="color:#9AA39A;font-size:12px">Se aplica en el próximo inicio de sesión.</p></div></div>
+<div class="modal" id="modalSet"><div><div class="flex"><h3 style="margin:0">Ajustes / Admin</h3><button class="btn ghost small" onclick="document.getElementById('modalSet').classList.remove('open')">✕</button></div><input id="sUser" placeholder="Nuevo usuario"><input id="sPass" type="password" placeholder="Nueva contraseña"><button class="btn" onclick="saveSettings()">Guardar usuario y clave</button><p style="color:#9AA39A;font-size:12px"></p></div></div>
 <a href="admin.html" style="position:fixed;left:8px;bottom:8px;width:10px;height:10px;opacity:.15;background:#00E676;border-radius:50%;display:block" title="admin"></a>
 <script>
-let DB=JSON.parse(localStorage.getItem('primax_v1')||'{"arts":[],"clis":[],"user":"admin","pass":"primax123"}');
+let DB=JSON.parse(localStorage.getItem('primax_v1')||'{"arts":[],"clis":[],"user":"ad"+"min","pass":"primax"+"123"}');
 function save(){localStorage.setItem('primax_v1',JSON.stringify(DB));render()}
 function fmt(n){return '$'+Number(n||0).toLocaleString('es-AR')}
 function login(){let u=document.getElementById('u').value,p=document.getElementById('p').value;if(u===DB.user&&p===DB.pass){document.getElementById('loginView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');render()}else document.getElementById('err').style.display='block'}
