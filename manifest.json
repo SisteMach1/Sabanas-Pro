@@ -1,7 +1,6 @@
 {
   "name": "Pri-Max Hogar PRO",
   "short_name": "Pri-Max",
-  "description": "Control de ventas, art\u00edculos y clientes - Offline",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#0A0F0A",
